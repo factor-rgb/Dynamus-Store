@@ -9,18 +9,23 @@ from django.contrib.auth import update_session_auth_hash, login
 from django.db.models.base import Model as Model
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from .models import Pet
+from .models import Pet, Event
 from .forms import CustomAuthenticationForm, CustomCreationForm, UserProfileForm, PetForm
 
-
+# Normal Views
 @login_not_required
 def index(request):
-    return render(request, "core/index.html")
+    events = Event.objects.exclude(image='').exclude(image__isnull=True).order_by("-start_date")[:5]
+    context = {"events": events}
+
+    return render(request, "core/index.html", context)
 
 @login_not_required
 def terms_conditions(request):
     return render(request, "core/terms_conditions.html")
 
+
+# User Views
 class CustomLoginView(LoginView):
     authentication_form = CustomAuthenticationForm
     template_name = 'core/login.html'
@@ -28,7 +33,7 @@ class CustomLoginView(LoginView):
 
     def form_valid(self, form: AuthenticationForm):
         user = form.get_user()
-        messages.success(self.request, f"Hola de nuevo {user.username}")
+        messages.success(self.request, f"Bienvenido de Nuevo {user.username}")
         return super().form_valid(form)
 
 
@@ -61,10 +66,11 @@ class UpdateProfileView(UpdateView):
     def form_valid(self, form):
         response = super().form_valid(form)
         update_session_auth_hash(self.request, self.request.user)
-        messages.success(self.request, "Perfil actualizado correctamente")
+        messages.success(self.request, "Perfil Actualizado")
         return response
 
 
+# Pet Views
 class PetListView(ListView):
     model = Pet
     template_name = "core/pet_list.html"
@@ -72,17 +78,17 @@ class PetListView(ListView):
     paginate_by = 12
 
 
-class PetDetailView(DetailView):
-    model = Pet
-    template_name = "core/pet_detail.html"
-    context_object_name = "pet"
-
-
 class PetCreateView(CreateView):
     model = Pet
     form_class = PetForm
     template_name = "core/pet_form.html"
     success_url = reverse_lazy("core:list")
+
+
+class PetDetailView(DetailView):
+    model = Pet
+    template_name = "core/pet_detail.html"
+    context_object_name = "pet"
 
 
 class PetUpdateView(UpdateView):

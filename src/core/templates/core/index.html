@@ -9,36 +9,48 @@
 
         <div id="slider" class="relative w-full overflow-hidden group">
 
-        <div id="sliderTrack" 
-            class="flex transition-transform duration-700 ease-in-out">
+            <div id="sliderTrack"
+                class="flex transition-transform duration-700 ease-in-out">
 
-            <!-- Slide_1 -->
-            <div class="w-full flex-shrink-0">
-                <a href="{% url 'core:list' %}" class="block w-full h-full">
-                    <img src="{% static 'core/assets/img/slide_1.png' %}" 
-                        class="w-full h-[27rem] md:h-[33rem]">
-                </a>
+                <!-- Shows 5 recent events -->
+                {% for event in events %}
+                    <div class="w-full flex-shrink-0">
+                        <a href="https://www.youtube.com">
+                            <img src="{{ event.image.url }}"
+                                alt="{{ event.title }}"
+                                class="w-full h-[27rem] md:h-[33rem]">
+                        </a>
+                    </div>
+                <!-- If there is no events, shows 3 default slides -->
+                {% empty %}
+                    <!-- Default slide_1 -->
+                    <div class="w-full flex-shrink-0">
+                        <a href="{% url 'core:list' %}" class="block w-full h-full">
+                            <img src="{% static 'core/assets/img/slide_1.png' %}" 
+                                class="w-full h-[27rem] md:h-[33rem]">
+                        </a>
+                    </div>
+
+                    <!-- Default slide_2 -->
+                    <div class="w-full flex-shrink-0">
+                        <a href="https://www.youtube.com" class="block w-full h-full">
+                            <img src="{% static 'core/assets/img/slide_2.png' %}" 
+                                class="w-full h-[27rem] md:h-[33rem]">
+                        </a>
+                    </div>
+
+                    <!-- Default slide_3 -->
+                    <div class="w-full flex-shrink-0">
+                        <a href="https://www.youtube.com" class="block w-full h-full">
+                            <img src="{% static 'core/assets/img/slide_3.png' %}" 
+                                class="w-full h-[27rem] md:h-[33rem]">
+                        </a>
+                    </div>
+                {% endfor %}
+
             </div>
 
-            <!-- Slide_2 -->
-            <div class="w-full flex-shrink-0">
-                <a href="https://www.youtube.com" class="block w-full h-full">
-                    <img src="{% static 'core/assets/img/slide_2.png' %}" 
-                        class="w-full h-[27rem] md:h-[33rem]">
-                </a>
-            </div>
-
-            <!-- Slide_3 -->
-            <div class="w-full flex-shrink-0">
-                <a href="https://www.youtube.com" class="block w-full h-full">
-                    <img src="{% static 'core/assets/img/slide_3.png' %}" 
-                        class="w-full h-[27rem] md:h-[33rem]">
-                </a>
-            </div>
-
-        </div>
-
-            <!-- left button -->
+            <!-- Left button -->
             <button id="prevBtn" 
                 class="absolute left-4 top-1/2 -translate-y-1/2 
                     bg-[#C8A97E] hover:bg-amber-100
@@ -48,7 +60,7 @@
                 ❮
             </button>
 
-            <!-- right button -->
+            <!-- Right button -->
             <button id="nextBtn"
                 class="absolute right-4 top-1/2 -translate-y-1/2 
                     bg-[#C8A97E] hover:bg-amber-100 
@@ -58,7 +70,7 @@
                 ❯
             </button>
 
-            <!-- indicators -->
+            <!-- Indicators -->
             <div id="indicators"
                 class="hidden md:flex absolute bottom-4 left-1/2 -translate-x-1/2 gap-2 
                     opacity-0 lg:group-hover:opacity-100
@@ -67,14 +79,14 @@
 
         </div>
 
-        <!-- separator line -->
+        <!-- Separator line -->
         <div class="w-full h-[9px] bg-gradient-to-r 
                 from-transparent via-amber-500 to-transparent">
         </div>
 
     </header>
 
-    <!-- take a look section-->
+    <!-- Take a look section-->
     <section class="text-center my-10 md:my-20">
         <h2 class="relative left-1/2 -translate-x-1/2
                 text-4xl md:text-5xl font-extrabold 
@@ -90,7 +102,7 @@
         </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 md:gap-8">
-            <!-- image -->
+            <!-- Modal 1 -->
             <div class="space-y-3 w-[94%] md:w-[80%] lg:w-[70%] mx-auto md:mt-4">
                 <h3 class="text-[1.7rem] font-semibold mb-4">Cuidados y vacunados</h3>
                 <a href="https://www.youtube.com/watch?v=f-BEiZ4P-74" target="_blank">
@@ -104,7 +116,7 @@
                 </a>
             </div>
 
-            <!-- image -->
+            <!-- Modal 2 -->
             <div class="space-y-3 w-[94%] md:w-[80%] lg:w-[70%] mx-auto md:mt-12">
                 <h3 class="text-[1.7rem] font-semibold mb-4">Entretenidos</h3>
                 <a href="https://www.youtube.com/watch?v=eJTSELANAxA" target="_blank">
@@ -118,7 +130,7 @@
                 </a>
             </div>
 
-            <!-- image -->
+            <!-- Modal 3 -->
             <div class="space-y-3 w-[94%] md:w-[80%] lg:w-[70%] mx-auto md:mt-2">
                 <h3 class="text-[1.7rem] font-semibold mb-4">Entrenados y alimentados</h3>
                 <a href="https://www.youtube.com/watch?v=WfXo94J_7J4" target="_blank">
@@ -134,7 +146,7 @@
         </div>
     </section>
 
-    <!-- roadmap Section-->
+    <!-- Roadmap section-->
     <section class="flex-1 flex flex-col items-center">
         <h2 class="w-screen relative left-1/2 -translate-x-1/2 
                 text-4xl md:text-5xl font-extrabold 
@@ -165,13 +177,13 @@
         </h2>
 
         <div class="relative max-w-6xl py-14">
-            <!-- vertical line -->
+            <!-- Vertical line -->
             <div class="absolute left-1/2 top-0 h-full w-[3px] bg-emerald-500 -translate-x-1/2"></div>
 
             <!-- STEP 1 -->
             <div class="step relative mb-14 md:mb-4 flex items-center opacity-0 translate-y-10 transition-all duration-700">
 
-                <!-- card -->
+                <!-- Card -->
                 <div class="w-1/2 mx-auto md:mx-0 md:mr-auto pr-0 md:pr-16 flex justify-center md:justify-end step">
                     <div class="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-6 w-80 text-center">
                         <h2 class="text-xl font-bold">Paso 1</h2>
@@ -180,10 +192,10 @@
                     </div>
                 </div>
 
-                <!-- point -->
+                <!-- Point -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-orange-400 rounded-full border-4 border-emerald-500 shadow"></div>
 
-                <!-- line -->
+                <!-- Line -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-full w-16 h-[3px] bg-orange-400"></div>
 
             </div>
@@ -191,13 +203,13 @@
             <!-- STEP 2 -->
             <div class="step relative mb-14 md:mb-4 flex items-center opacity-0 translate-y-10 transition-all duration-700">
 
-                <!-- point -->
+                <!-- Point -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-orange-400 rounded-full border-4 border-emerald-500 shadow"></div>
 
-                <!-- line -->
+                <!-- Line -->
                 <div class="hidden md:flex absolute left-1/2 w-16 h-[3px] bg-orange-400"></div>
 
-                <!-- card -->
+                <!-- Card -->
                 <div class="w-1/2 mx-auto md:mx-0 md:ml-auto pl-0 md:pl-16 ml-auto flex justify-center md:justify-start">
                     <div class="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-6 w-80 text-center">
                         <h2 class="text-xl font-bold">Paso 2</h2>
@@ -211,7 +223,7 @@
             <!-- STEP 3 -->
             <div class="step relative mb-14 md:mb-4 flex items-center opacity-0 translate-y-10 transition-all duration-700">
 
-                <!-- card -->
+                <!-- Card -->
                 <div class="w-1/2 mx-auto md:mx-0 md:mr-auto pr-0 md:pr-16 flex justify-center md:justify-end">
                     <div class="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-6 w-80 text-center">
                         <h2 class="text-xl font-bold">Paso 3</h2>
@@ -220,10 +232,10 @@
                     </div>
                 </div>
 
-                <!-- point -->
+                <!-- Point -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-orange-400 rounded-full border-4 border-emerald-500 shadow"></div>
 
-                <!-- line -->
+                <!-- Line -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-full w-16 h-[3px] bg-orange-400"></div>
 
             </div>
@@ -231,13 +243,13 @@
             <!-- STEP 4 -->
             <div class="step relative mb-14 md:mb-4 flex items-center opacity-0 translate-y-10 transition-all duration-700">
 
-                <!-- point -->
+                <!-- Point -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-orange-400 rounded-full border-4 border-emerald-500 shadow"></div>
 
-                <!-- line -->
+                <!-- Line -->
                 <div class="hidden md:flex absolute left-1/2 w-16 h-[3px] bg-orange-400"></div>
 
-                <!-- card -->
+                <!-- Card -->
                 <div class="w-1/2 mx-auto md:mx-0 md:ml-auto pl-0 md:pl-16 ml-auto flex justify-center md:justify-start">
                     <div class="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-6 w-80 text-center">
                         <h2 class="text-xl font-bold">Paso 4</h2>
@@ -251,7 +263,7 @@
             <!-- STEP 5 -->
             <div class="step relative flex items-center opacity-0 translate-y-10 transition-all duration-700">
 
-                <!-- card -->
+                <!-- Card -->
                 <div class="w-1/2 mx-auto md:mx-0 md:mr-auto pr-0 md:pr-16 flex justify-center md:justify-end">
                     <div class="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-6 w-80 text-center">
                         <h2 class="text-xl font-bold">Paso 5</h2>
@@ -260,10 +272,10 @@
                     </div>
                 </div>
 
-                <!-- point -->
+                <!-- Point -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-orange-400 rounded-full border-4 border-emerald-500 shadow"></div>
 
-                <!-- line -->
+                <!-- Line -->
                 <div class="hidden md:flex absolute left-1/2 -translate-x-full w-16 h-[3px] bg-orange-400"></div>
 
             </div>
@@ -286,7 +298,7 @@
         </h2>
     </section>
 
-    <!-- about section -->
+    <!-- About section -->
     <section class="text-center py-16">
 
         <h2 class="relative left-1/2 -translate-x-1/2
@@ -304,14 +316,17 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-            <!-- frameless card -->
+            <!-- Frameless card, origin -->
             <div class="space-y-3 w-[94%] md:w-[80%] lg:w-[70%] mx-auto">
                 <h3 class="text-[1.5rem] font-semibold">Origen</h3>
+
+                <!-- Divisor lines -->
                 <div class="flex items-center justify-center mt-3 mb-4 md:mt-4 md:mb-12">
                     <div class="h-1 w-14 bg-orange-400 hidden md:block"></div>
                     <div class="h-1 w-32 md:w-32 bg-amber-400 mx-4"></div>
                     <div class="h-1 w-14 bg-orange-400 hidden md:block"></div>
                 </div>
+
                 <p class="leading-relaxed">
                     Empezamos como un Grupo de amigos fanaticos de los animales con deseos de ayudar 
                     a los animales abandonados a encontrar un hogar donde vivir iniciamos un refugio
@@ -320,14 +335,17 @@
                 </p>
             </div>
 
-            <!-- frameless card -->
+            <!-- Frameless card, objectives -->
             <div class="space-y-3 w-[94%] md:w-[80%] lg:w-[70%] mx-auto">
                 <h3 class="text-[1.5rem] font-semibold">Objetivos</h3>
+
+                <!-- Divisor lines -->
                 <div class="flex items-center justify-center mt-3 mb-4 md:mt-4 md:mb-12">
                     <div class="h-1 w-14 bg-orange-400 hidden md:block"></div>
                     <div class="h-1 w-32 md:w-32 bg-amber-400 mx-4"></div>
                     <div class="h-1 w-14 bg-orange-400 hidden md:block"></div>
                 </div>
+
                 <p class="leading-relaxed">
                     Nuestro objetico principal es y siempre sera el cuidado de los animales, pero aparte
                     tambien tenemos objetivos como salvar a animales necesitados o en estado de ayuda,
@@ -339,27 +357,27 @@
 
     </section>
 
-    <!-- messages-->
+    <!-- Messages-->
     {% if messages %}
-    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
-        {% for message in messages %}
-            <div id="toast"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg text-white
-                {% if message.tags == 'success' %} bg-green-500
-                {% elif message.tags == 'error' %} bg-red-500
-                {% elif message.tags == 'warning' %} bg-yellow-500
-                {% else %} bg-blue-500 {% endif %}
-                opacity-0 translate-y-5 transition-all duration-300">
+        <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
+            {% for message in messages %}
+                <div id="toast"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg text-white
+                    {% if message.tags == 'success' %} bg-green-500
+                    {% elif message.tags == 'error' %} bg-red-500
+                    {% elif message.tags == 'warning' %} bg-yellow-500
+                    {% else %} bg-blue-500 {% endif %}
+                    opacity-0 translate-y-5 transition-all duration-300">
 
-                <div class="flex-1">
-                    {{ message }}
+                    <div class="flex-1">
+                        {{ message }}
+                    </div>
+
+                    <button id="closeToast" class="text-white font-bold">
+                        ✕
+                    </button>
                 </div>
-
-                <button id="closeToast" class="text-white font-bold">
-                    ✕
-                </button>
-            </div>
-        {% endfor %}
-    </div>
+            {% endfor %}
+        </div>
     {% endif %}
 {% endblock content %}

@@ -23,59 +23,75 @@
         <script src="https://cdn.tailwindcss.com"></script>
     </head>
     <body class="bg-[#F6F1E7] text-[#3E3A35] min-h-screen flex flex-col">
+        <!-- Cotton navbar -->
         <c-navbar
             brand="Catty's Fundation"
             brand_url="{% url 'core:index' %}"
         >
-
-            <!-- Links de Navegacion-->
+            <!-- Navegation Links -->
             <c-slot name="links">
                 <ul class="
                     flex flex-col md:flex-row md:space-x-6 p-4
                     md:p-0 text-center md:text-left">
+                    <!-- If the user is loged, shows the page links -->
                     {% if user.is_authenticated %}
-                    <li>
-                        <a href="{% url 'core:profile' %}" class="
-                            block px-3 py-2 rounded w-full text-left
-                            transition duration-500 ease-in-out
-                            hover:text-white hover:brightness-125
-                            hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
-                        >
-                            Editar Perfil
-                        </a>
-                    </li>
-                    <li>
-                        <form action="{% url 'core:logout' %}" method="post">
-                        {% csrf_token %}
-                        <button type="submit" class="block px-3
-                            py-2 rounded w-full text-left transition
-                            duration-500 ease-in-out hover:text-white
-                            hover:brightness-125 hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]">
-                            Salir
-                        </button>
-                        </form>
-                    </li>
+                        <li>
+                            <a href="{% url 'core:list' %}" class="
+                                block px-3 py-2 rounded w-full text-left
+                                transition duration-500 ease-in-out
+                                hover:text-white hover:brightness-125
+                                hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
+                            >
+                                Adoptar
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'core:profile' %}" class="
+                                block px-3 py-2 rounded w-full text-left
+                                transition duration-500 ease-in-out
+                                hover:text-white hover:brightness-125
+                                hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
+                            >
+                                Editar Perfil
+                            </a>
+                        </li>
+
+                        <li>
+                            <form action="{% url 'core:logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="block px-3
+                                py-2 rounded w-full text-left transition
+                                duration-500 ease-in-out hover:text-white
+                                hover:brightness-125 hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]">
+                                Salir
+                            </button>
+                            </form>
+                        </li>
+                    <!-- If the user is not loged, shows the login button -->
                     {% else %}
-                    <li>
-                        <a href="{% url 'core:login' %}" class="
-                            block px-3 py-2 rounded w-full
-                            text-left transition duration-500
-                            ease-in-out hover:text-white hover:brightness-125
-                            hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
-                        >
-                            Entrar
-                        </a>
-                    </li>
+                        <li>
+                            <a href="{% url 'core:login' %}"
+                                class="block px-3 py-2 rounded w-full
+                                text-left transition duration-500
+                                ease-in-out hover:text-white hover:brightness-125
+                                hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
+                            >
+                                Entrar
+                            </a>
+                        </li>
                     {% endif %}
                 </ul>
             </c-slot>
         </c-navbar>
 
+        <!-- Main html content -->
         <main class="flex-1 flex flex-col">
             {% block content %}
             {% endblock content %}
         </main>
 
+        <!-- Cotton footer -->
         <c-footer
             author="Factor RGB Programs"
             :contacts="[
@@ -87,40 +103,7 @@
 
         <!-- htmx sript -->
         <script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+        <!-- javascript -->
         <script src="{% static 'core/js/scripts.js' %}"></script>
-        <!-- youtube frame -->
-        <!-- <script>
-            // Cuando HTMX termina de insertar el modal
-            document.body.addEventListener('htmx:afterSwap', function(evt) {
-                if (evt.detail.target.id === "modal-container") {
-                var modalEl = document.getElementById('videoModal');
-                var iframe = modalEl.querySelector('#youtubeIframe');
-                var embedSrc = iframe.getAttribute('data-src');
-
-                // Instancia modal
-                var bsModal = new bootstrap.Modal(modalEl);
-                bsModal.show();
-
-                // Asigna src al abrir
-                modalEl.addEventListener('show.bs.modal', function () {
-                    iframe.src = embedSrc;
-                });
-
-                // Al cerrar: limpiar src y backdrop
-                modalEl.addEventListener('hidden.bs.modal', function () {
-                    iframe.src = '';
-
-                    // Eliminar backdrop manualmente
-                    var backdrops = document.querySelectorAll('.modal-backdrop');
-                    backdrops.forEach(function(bd) {
-                    bd.parentNode.removeChild(bd);
-                    });
-
-                    // limpiar el contenedor del modal para evitar duplicados
-                    document.getElementById("modal-container").innerHTML = "";
-                });
-                }
-            });
-        </script> -->
     </body>
 </html>

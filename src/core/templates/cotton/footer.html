@@ -1,20 +1,30 @@
 {% load static %}
 
-<footer class="
-    bg-[#A6845D] text-[#FAF7F2] text-center
+<footer class="bg-[#A6845D] text-[#FAF7F2] text-center
     py-8 text-xl
     md:py-20 md:text-2xl
     lg:py-4 lg:text-xl
-    grid grid-cols-1 gap-8
-    md:grid-cols-3
-    place-items-center
-">
+    grid grid-cols-1 gap-8 md:grid-cols-3
+    place-items-center"
+>
+    <!-- Random Advertisement -->
+    {% if advertisement %}
+        <a href="{{ advertisement.url }}" target="_blank"
+            class="w-full max-w-sm h-40 md:h-48 lg:h-56 flex items-center justify-center md:ml-4">
+            <img src="{{ advertisement.image.url }}"
+                alt="{{ advertisement.advertiser }} brand advertisement"
+                class="w-full h-full object-contain">
+        </a>
+    {% else %}
+        <a href="{% url 'core:list' %}"
+            class="w-full max-w-sm h-40 md:h-48 lg:h-56 flex items-center justify-center md:ml-4">
+            <img src="{% static 'core/assets/img/slide_1.png' %}"
+                alt="imagen publicitaria sobre la pagina actual"
+                class="w-full h-full object-contain">
+        </a>
+    {% endif %}
 
-    <div class="max-w-sm w-full flex items-center justify-center px-4 lg:px-6">
-        <img src="{% static 'core/assets/img/ad_footer.png' %}" class="max-h-38 md:max-h-38 lg:max-h-42 object-contain" alt="imagen publicitaria sobre alimento para mascotas">
-    </div>
-
-    <!-- Copyright de la pagina -->
+    <!-- Page Copyright -->
     <div class="container mx-auto px-4 lg:px-5 max-w-sm w-full space-y-4">
         <p>Copyright &copy; {{ author }} 2024-2026</p>
         <p>Direccion Cede Principal:<br>Gatastro #504-U28</p>
@@ -29,64 +39,47 @@
         </p>
     </div>
 
-    <div class="flex flex-col items-center md:items-end justify-center mt-3 space-y-2 md:space-y-4 md:pr-4 max-w-sm w-full">
-        <a
-            href="https://wa.me/573001234567"
+    <!-- Information Contact -->
+    <div class="flex flex-col items-center md:items-end 
+            justify-center mt-3 space-y-2 md:space-y-4 
+            md:pr-4 max-w-sm w-full">
+        <a href="https://wa.me/573001234567"
             target="_blank"
             aria-label="WhatsApp"
-            class="
-                w-10 h-10 flex items-center justify-center
+            class="w-10 h-10 flex items-center justify-center
                 rounded-full
                 border-2 border-green-400
                 text-green-400
                 hover:bg-green-500 hover:text-white
                 transition-all duration-300
-                shadow-sm hover:shadow-md
-            "
+                shadow-sm hover:shadow-md"
         >
             <i class="fa-brands fa-whatsapp text-2xl"></i>
         </a>
-        <a
-            href="tel:573001234567"
-            class="
-                font-medium text-lg
-                tracking-wide
-                hover:text-blue-600
-                transition-colors
-                no-underline
-                select-none
-            "
+
+        <a href="tel:573001234567"
+            class="font-medium text-lg
+                tracking-wide hover:text-blue-600
+                transition-colors no-underline select-none"
         >
             573001234567
         </a>
-        
-        <a 
-            href="mailto:ejemplo@correo.com"
+
+        <a href="mailto:ejemplo@correo.com"
             target="_blank"
             aria-label="Email"
-            class="
-                w-10 h-10 flex items-center justify-center
-                rounded-full
-                border-2 border-blue-400
-                text-blue-400
-                hover:bg-blue-500 hover:text-white
+            class="w-10 h-10 flex items-center justify-center
+                rounded-full border-2 border-blue-400
+                text-blue-400 hover:bg-blue-500 hover:text-white
                 transition-all duration-300
-                shadow-sm hover:shadow-md
-            "
+                shadow-sm hover:shadow-md"
         >
             <i class="fa-solid fa-envelope text-2xl"></i>
         </a>
 
-        <a
-            href="mailto:ejemplo@correo.com"
-            class="
-                font-medium text-lg
-                tracking-wide
-                hover:text-blue-600
-                transition-colors
-                no-underline
-                select-none
-            "
+        <a href="mailto:ejemplo@correo.com"
+            class="font-medium text-lg tracking-wide hover:text-blue-600
+                    transition-colors no-underline select-none"
         >
             ejemplo@correo.com
         </a>
