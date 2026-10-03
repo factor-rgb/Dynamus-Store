@@ -45,3 +45,9 @@ to   { opacity: 0; }
 #modal-panel {
     will-change: transform, opacity;
 }
+
+div {
+    display: grid;
+    grid-template-columns: repeat(3fr, 3);
+    
+}

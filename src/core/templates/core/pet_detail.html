@@ -1,7 +1,11 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}{{ pet.name|capfirst }}{% endblock %}
-
+<!-- agrgar el campo img para editar la imagen de la mascota y poner un defoult para cuando no hay imagen de mascota
+, luego ir a pet list para color mejor la foto profile, ejemplo
+a la derecha de los datos, que ocupe 4 rows (todos menos annotations) y que no tenga demasiano weigth
+para ver si quedan bien las cars asi -->
 {% block content %}
     <div class="grow flex items-center justify-center my-16 mx-4 md:mx-0">
         <div class="bg-white shadow-lg p-6 rounded-2xl w-full max-w-md border-2 border-amber-600">
@@ -13,6 +17,27 @@
 
                 <!-- shows the pet data and extra info if the user has permissions -->
                 <dl class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2 my-4">
+                        <dt><strong>Foto</strong></dt>
+                        <dd>
+                            {% if full_body_image %}
+                                <img class="w-full h-full 
+                                    object-contain border-2 
+                                    border-emerald-500 rounded-2xl mt-2" 
+                                    src="{{ full_body_image.image.url }}" 
+                                    alt="{{ pet.name }}"
+                                >
+                            {% else %}
+                                <img class="w-full h-full 
+                                        object-contain border-2 
+                                        border-emerald-500 rounded-2xl mt-2" 
+                                        src="{% static 'core/assets/img/default_not_found_img.png' %}" 
+                                        alt="{{ pet.name }}"
+                                >
+                            {% endif %}
+                        </dd>
+                    </div>
+
                     <div>
                         <dt><strong>Edad:</strong></dt>
                         <dd class="font-medium">{{ pet.age }} years</dd>

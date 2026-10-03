@@ -1,11 +1,80 @@
 {% extends 'core/base.html' %}
-
+<!-- revisa el problema que no deja actualizar el formulario y no redirije a list(pasa aveces probar si no aparece mas)
+luego ver como le hago para remplazar el inlineform de images por un formimage normal -->
 {% block content %}
     {% if form.instance.pk %}
         <c-card_form
             legend="Editar Mascota"
             button="Guardar Cambios"
         >
+            <c-slot name="extra">
+                <h2>Imágenes</h2>
+
+                {{ image_formset.management_form }}
+
+                {% for image_form in image_formset %}
+                    <div class="image-form">
+                        {% if image_form.instance.type.name == "profile" %}
+                            <h2>Profile Images</h2>
+                            {{ image_form.id }}
+
+                            {{ image_form.type }}
+
+                            {{ image_form.image }}
+
+                            {% if image_form.instance.image %}
+                                <img
+                                    src="{{ image_form.instance.image.url }}"
+                                    width="150"
+                                >
+                            {% endif %}
+
+                            <label>
+                                {{ image_form.DELETE }}
+                                Eliminar esta imagen
+                            </label>
+                        {% elif image_form.instance.type.name == "full_body" %}
+                            <h2>Full Body Images</h2>
+                            {{ image_form.id }}
+
+                            {{ image_form.type }}
+
+                            {{ image_form.image }}
+
+                            {% if image_form.instance.image %}
+                                <img
+                                    src="{{ image_form.instance.image.url }}"
+                                    width="150"
+                                >
+                            {% endif %}
+
+                            {{ image_form.DELETE }}
+                        {% elif image_form.instance.type.name == "medical" %}
+                            <h2>Medical Images</h2>
+                            {{ image_form.id }}
+
+                            {{ image_form.type }}
+
+                            {{ image_form.image }}
+
+                            {% if image_form.instance.image %}
+                                <img
+                                    src="{{ image_form.instance.image.url }}"
+                                    width="150"
+                                >
+                            {% endif %}
+
+                            {{ image_form.DELETE }}
+                        {% else %}
+                            <h2>Create New Image</h2>
+
+                            {{ image_form.type }}
+
+                            {{ image_form.image }}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </c-slot>
         </c-card_form>
     {% else %}
         <c-card_form

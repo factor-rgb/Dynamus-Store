@@ -2,8 +2,9 @@ from typing import Any
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm,UserCreationForm
 from django.contrib.auth.models import User
-from .models import Pet
+from .models import Pet, Pet_image
 
+from django.forms import inlineformset_factory
 
 class StyledFormMixin:
     def apply_styles(self):
@@ -170,3 +171,17 @@ class PetForm(BaseStyledModelForm):
         if size is not None and size <= 0:
             raise forms.ValidationError("El tamaño debe ser mayor que 0.")
         return size
+
+class PetImageForm(forms.ModelForm):
+    class Meta:
+        model = Pet_image
+        fields = ["type", "image"]
+
+
+PetImageFormSet = inlineformset_factory(
+    Pet,
+    Pet_image,
+    form=PetImageForm,
+    extra=1,
+    can_delete=True
+)

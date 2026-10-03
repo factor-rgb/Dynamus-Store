@@ -1,9 +1,10 @@
+import uuid
+
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.utils.translation import gettext_lazy as _
 from django.core.validators import MaxValueValidator
 from django.db import models
-import uuid
+from django.utils.translation import gettext_lazy as _
 
 
 class Color(models.Model):
@@ -174,6 +175,9 @@ class Pet(models.Model):
 
     def __str__(self):
         return f'{self.name} - {self.breed} - {self.entry_date}'
+
+    def get_image_by_type(self, image_type):
+        return self.images.filter(type__name=image_type).first() # type: ignore
     
     class Meta:
         ordering = ('name', 'breed', '-entry_date')
