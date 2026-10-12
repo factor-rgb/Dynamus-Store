@@ -23,14 +23,14 @@ para ver si quedan bien las cars asi -->
                             {% if full_body_image %}
                                 <img class="w-full h-full 
                                     object-contain border-2 
-                                    border-emerald-500 rounded-2xl mt-2" 
+                                    border-emerald-500 rounded-2xl" 
                                     src="{{ full_body_image.image.url }}" 
                                     alt="{{ pet.name }}"
                                 >
                             {% else %}
                                 <img class="w-full h-full 
                                         object-contain border-2 
-                                        border-emerald-500 rounded-2xl mt-2" 
+                                        border-emerald-500 rounded-2xl" 
                                         src="{% static 'core/assets/img/default_not_found_img.png' %}" 
                                         alt="{{ pet.name }}"
                                 >
@@ -106,7 +106,7 @@ para ver si quedan bien las cars asi -->
 
                 <!-- if the user has permissions, shows the edit and delete buttons -->
                 {% if user.employee.access_level >= 3%}
-                    <div class="space-x-2 mt-4">
+                    <div class="mt-4 gap-3">
                         <a 
                             href="{% url 'core:update' pet.pk %}" 
                             class="inline-flex items-center px-3 py-2 border bg-[#D98C5F] hover:bg-[#B97249]

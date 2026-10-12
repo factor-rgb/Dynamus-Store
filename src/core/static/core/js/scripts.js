@@ -343,3 +343,288 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 });
+
+
+// PET IMAGE ACCORDION
+document.addEventListener("DOMContentLoaded", () => {
+    const source = document.getElementById("image-form-source");
+    const groupsContainer = document.getElementById("image-groups");
+
+    if (!source || !groupsContainer) {
+        return;
+    }
+
+    // GROUPS
+    const groups = {};
+
+    function createGroup(typeValue, typeName) {
+
+        // main container
+        const group = document.createElement("div");
+
+        group.className = "image-group w-full overflow-hidden rounded-lg " + "border border-[#C98259] bg-white";
+
+        // Butoon / header
+        const header = document.createElement("button");
+
+        header.type = "button";
+
+        header.className =
+            "image-group-header flex w-full items-center " +
+            "justify-between border-0 bg-slate-50 px-3 py-3.5 " +
+            "text-left text-base font-bold " +
+            "transition-colors duration-200 " +
+            "hover:bg-slate-100";
+
+        // Header left side
+        const headerLeft = document.createElement("span");
+
+        headerLeft.className = "image-group-header-left flex items-center gap-3";
+
+        // Arrow
+        const icon = document.createElement("span");
+
+        icon.className =
+            "image-group-icon flex w-5 items-center " +
+            "justify-center text-sm transition-transform " +
+            "duration-200";
+
+        icon.textContent = "▶";
+
+        // Tipe name
+        const name = document.createElement("span");
+
+        name.textContent = typeName.toUpperCase();
+
+        // Counter
+        const count = document.createElement("span");
+
+        count.className =
+            "image-group-count inline-flex min-w-7 h-7 " +
+            "items-center justify-center rounded-full " +
+            "bg-gray-300 px-1.5 text-sm font-semibold ";
+
+        count.textContent = "0";
+
+        // Header constructor
+        headerLeft.appendChild(icon);
+        headerLeft.appendChild(name);
+
+        header.appendChild(headerLeft);
+        header.appendChild(count);
+
+        // Accordion content
+        const content = document.createElement("div");
+
+        content.className = "image-group-content overflow-hidden";
+
+        // Images grid
+        const grid = document.createElement("div");
+
+        grid.className =
+            "image-grid grid w-full " +
+            "grid-cols-[repeat(auto-fill,minmax(230px,1fr))] " +
+            "gap-5 p-5";
+
+        content.appendChild(grid);
+
+        group.appendChild(header);
+        group.appendChild(content);
+
+        groupsContainer.appendChild(group);
+
+        // Accordion Open / Close
+        header.addEventListener("click", () => {
+
+            group.classList.toggle("open");
+
+        });
+
+        // Save reference
+        groups[typeValue] = {
+            group: group,
+            grid: grid,
+            count: count
+        };
+
+        return groups[typeValue];
+    }
+
+    // GET TYPE
+    function getTypeData(card) {
+
+        const select =
+            card.querySelector(
+                'select[name$="-type"]'
+            );
+
+
+        if (!select) {
+
+            return {
+                value: "__empty__",
+                name: "Nueva imagen"
+            };
+
+        }
+
+        if (!select.value) {
+
+            return {
+                value: "__empty__",
+                name: "Nueva imagen"
+            };
+
+        }
+
+        const selectedOption =
+            select.options[
+                select.selectedIndex
+            ];
+
+
+        return {
+            value: select.value,
+            name: selectedOption.textContent.trim()
+        };
+    }
+
+    // ADD CARD TO GROUP
+    function addCardToGroup(card) {
+
+        const typeData = getTypeData(card);
+
+        // Create unexisten groups
+        if (!groups[typeData.value]) {
+
+            createGroup(
+                typeData.value,
+                typeData.name
+            );
+
+        }
+
+        // Move the card
+        groups[typeData.value]
+            .grid
+            .appendChild(card);
+    }
+
+    // UPDATE COUNTS
+    function updateCounts() {
+
+        Object.values(groups).forEach(
+            groupData => {
+
+                const count = groupData.grid.querySelectorAll(".image-card").length;
+
+                groupData.count.textContent = count;
+
+                // If group has 0 images, makes it hidden
+                if (count === 0) {
+
+                    groupData.group.style.display = "none";
+
+                } else {
+
+                    groupData.group.style.display = "";
+
+                }
+
+            }
+        );
+    }
+
+    // MOVE CARD
+    function moveCard(card) {
+        const typeData = getTypeData(card);
+
+        // If the group does not exist, create it
+        if (!groups[typeData.value]) {
+
+            createGroup(
+                typeData.value,
+                typeData.name
+            );
+
+        }
+
+        // Move the card
+        groups[typeData.value]
+            .grid
+            .appendChild(card);
+
+
+        updateCounts();
+    }
+
+    // INITIAL CARDS
+    const cards =
+        Array.from(
+            source.querySelectorAll(
+                ".image-card"
+            )
+        );
+
+    cards.forEach(card => {
+        // Add classes to cards
+        card.classList.add(
+            "flex",
+            "min-w-0",
+            "max-w-full",
+            "flex-col",
+            "overflow-hidden",
+            "rounded-lg",
+            "border-2",
+            "border-emerald-500",
+            "bg-white",
+            "shadow-sm",
+            "transition",
+            "duration-200"
+        );
+
+        // Delete vertical displacement
+        card.classList.remove("hover:-translate-y-0.5");
+
+        // Add card to his group
+        addCardToGroup(card);
+
+    });
+
+    // TYPE CHANGE
+    document.addEventListener(
+        "change",
+        event => {
+            const select =
+                event.target.closest(
+                    'select[name$="-type"]'
+                );
+
+            if (!select) {
+                return;
+            }
+
+            const card = select.closest(".image-card");
+
+            if (!card) {
+                return;
+            }
+
+            moveCard(card);
+
+        }
+    );
+
+    // OPEN FIRST GROUP
+    const firstGroup = groupsContainer.querySelector(".image-group");
+
+    if (firstGroup) {
+
+        firstGroup.classList.add("open");
+
+    }
+
+    // INITIAL COUNTS
+    updateCounts();
+
+});

@@ -51,3 +51,18 @@ div {
     grid-template-columns: repeat(3fr, 3);
     
 }
+
+ /* PET IMAGE ACCORDION */
+.image-group-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.image-group.open .image-group-content {
+    max-height: 5000px;
+}
+
+.image-group.open .image-group-icon {
+    transform: rotate(90deg);
+}

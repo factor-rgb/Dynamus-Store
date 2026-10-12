@@ -1,86 +1,126 @@
 {% extends 'core/base.html' %}
-<!-- revisa el problema que no deja actualizar el formulario y no redirije a list(pasa aveces probar si no aparece mas)
-luego ver como le hago para remplazar el inlineform de images por un formimage normal -->
+{% load static %}
+
 {% block content %}
-    {% if form.instance.pk %}
-        <c-card_form
-            legend="Editar Mascota"
-            button="Guardar Cambios"
-        >
-            <c-slot name="extra">
-                <h2>Imágenes</h2>
+    <c-card_form
+        legend="{% if form.instance.pk %}Editar Mascota{% else %}Registrar Mascota{% endif %}"
+        button="{% if form.instance.pk %}Guardar Cambios{% else %}Guardar{% endif %}"
+    >
+        <c-slot name="extra">
+
+            <section class="mt-6 w-full">
+
+                <!-- Header -->
+                <div class="mb-6">
+                    <h2 class="m-0 text-xl font-bold">
+                        Imágenes
+                    </h2>
+
+                    <p class="mt-1 text-md">
+                        Modifica imágenes guardadas o crea una nueva
+                    </p>
+                </div>
 
                 {{ image_formset.management_form }}
 
-                {% for image_form in image_formset %}
-                    <div class="image-form">
-                        {% if image_form.instance.type.name == "profile" %}
-                            <h2>Profile Images</h2>
+                <!-- The forms are moved to their corresponding type. -->
+                <div id="image-form-source" class="hidden">
+
+                    {% for image_form in image_formset %}
+
+                        <div
+                            class="image-card flex min-w-0 flex-col overflow-hidden
+                                rounded-lg border border-amber-600 bg-white shadow-sm
+                                transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                            data-form-index="{{ forloop.counter0 }}"
+                        >
+
                             {{ image_form.id }}
 
-                            {{ image_form.type }}
+                            <!-- Image -->
+                            <div
+                                class="flex h-[200px] w-full items-center justify-center
+                                    overflow-hidden bg-gray-300 border-b-2 border-emerald-500"
+                            >
+                                {% if image_form.instance.image %}
+                                    <img
+                                        src="{{ image_form.instance.image.url }}"
+                                        alt="Imagen de {{ form.instance.name }}"
+                                        class="block h-full w-full object-contain"
+                                    >
+                                {% else %}
+                                    <img
+                                        src="{% static 'core/assets/img/default_not_found_img.png' %}"
+                                        alt="Imagen de {{ form.instance.name }}"
+                                        class="block h-full w-full object-contain"
+                                    >
+                                {% endif %}
+                            </div>
 
-                            {{ image_form.image }}
+                            <!-- Fields -->
+                            <div class="flex flex-col gap-4 p-4">
 
-                            {% if image_form.instance.image %}
-                                <img
-                                    src="{{ image_form.instance.image.url }}"
-                                    width="150"
-                                >
-                            {% endif %}
+                                <!-- Type -->
+                                <div class="flex flex-col gap-1.5">
 
-                            <label>
-                                {{ image_form.DELETE }}
-                                Eliminar esta imagen
-                            </label>
-                        {% elif image_form.instance.type.name == "full_body" %}
-                            <h2>Full Body Images</h2>
-                            {{ image_form.id }}
+                                    <label
+                                        for="{{ image_form.type.id_for_label }}"
+                                        class="text-sm font-bold text-gray-700"
+                                    >
+                                        Tipo de imagen
+                                    </label>
 
-                            {{ image_form.type }}
+                                    <div class="w-full">
+                                        {{ image_form.type }}
+                                    </div>
 
-                            {{ image_form.image }}
+                                </div>
 
-                            {% if image_form.instance.image %}
-                                <img
-                                    src="{{ image_form.instance.image.url }}"
-                                    width="150"
-                                >
-                            {% endif %}
+                                <!-- File -->
+                                <div class="flex flex-col gap-1.5">
 
-                            {{ image_form.DELETE }}
-                        {% elif image_form.instance.type.name == "medical" %}
-                            <h2>Medical Images</h2>
-                            {{ image_form.id }}
+                                    <label
+                                        for="{{ image_form.image.id_for_label }}"
+                                        class="text-sm font-bold text-gray-700"
+                                    >
+                                        {% if image_form.instance.image %}
+                                            Cambiar imagen
+                                        {% else %}
+                                            Imagen
+                                        {% endif %}
+                                    </label>
 
-                            {{ image_form.type }}
+                                    {{ image_form.image }}
 
-                            {{ image_form.image }}
+                                </div>
 
-                            {% if image_form.instance.image %}
-                                <img
-                                    src="{{ image_form.instance.image.url }}"
-                                    width="150"
-                                >
-                            {% endif %}
+                                <!-- Delete -->
+                                {% if image_form.instance.pk %}
+                                    <label
+                                        class="flex cursor-pointer items-center justify-center gap-2
+                                            pt-1 text-sm font-semibold text-red-700"
+                                    >
+                                        {{ image_form.DELETE }}
 
-                            {{ image_form.DELETE }}
-                        {% else %}
-                            <h2>Create New Image</h2>
+                                        <span>
+                                            Eliminar esta imagen
+                                        </span>
+                                    </label>
+                                {% endif %}
 
-                            {{ image_form.type }}
+                            </div>
 
-                            {{ image_form.image }}
-                        {% endif %}
-                    </div>
-                {% endfor %}
-            </c-slot>
-        </c-card_form>
-    {% else %}
-        <c-card_form
-            legend="Registrar Mascota"
-            button="Guardar"
-        >
-        </c-card_form>
-    {% endif %}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Images types groups-->
+                <div id="image-groups" class="flex w-full flex-col gap-3"></div>
+
+            </section>
+        </c-slot>
+    </c-card_form>
+
 {% endblock content %}

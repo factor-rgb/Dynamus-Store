@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
 from django.db.models import Prefetch
 from django.shortcuts import redirect, render
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.views.generic import (
     CreateView,
@@ -109,6 +109,33 @@ class PetCreateView(CreateView):
     template_name = "core/pet_form.html"
     success_url = reverse_lazy("core:list")
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        if self.request.POST:
+            context["image_formset"] = PetImageFormSet(
+                self.request.POST,
+                self.request.FILES
+            )
+        else:
+            context["image_formset"] = PetImageFormSet()
+
+        return context
+
+    def form_valid(self, form):
+        context = self.get_context_data()
+        image_formset = context["image_formset"]
+
+        if image_formset.is_valid():
+            self.object = form.save()
+
+            image_formset.instance = self.object
+            image_formset.save()
+
+            return redirect("core:list")
+
+        return self.form_invalid(form)
+
 
 class PetDetailView(DetailView):
     model = Pet
@@ -125,7 +152,12 @@ class PetUpdateView(UpdateView):
     model = Pet
     form_class = PetForm
     template_name = "core/pet_form.html"
-    success_url = reverse_lazy("core:list")
+
+    def get_success_url(self):
+        return reverse(
+            "core:detail",
+            kwargs={"pk": self.object.pk}
+        )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -151,7 +183,7 @@ class PetUpdateView(UpdateView):
             self.object = form.save()
             image_formset.instance = self.object
             image_formset.save()
-            return redirect(self.success_url)
+            return redirect("core:detail", pk=self.object.pk)
 
         return self.form_invalid(form)
 

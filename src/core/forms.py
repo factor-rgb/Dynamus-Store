@@ -1,10 +1,12 @@
 from typing import Any
+
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm,UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
+from django.forms import inlineformset_factory
+
 from .models import Pet, Pet_image
 
-from django.forms import inlineformset_factory
 
 class StyledFormMixin:
     def apply_styles(self):
@@ -172,10 +174,44 @@ class PetForm(BaseStyledModelForm):
             raise forms.ValidationError("El tamaño debe ser mayor que 0.")
         return size
 
+
 class PetImageForm(forms.ModelForm):
     class Meta:
         model = Pet_image
         fields = ["type", "image"]
+
+        widgets = {
+            "type": forms.Select(
+                attrs={
+                    "class": (
+                        "w-full min-h-10 rounded-md border "
+                        "border-[#C98259] bg-white px-3 py-2 "
+                        "text-md text-gray-900 text-center "
+                        "outline-none transition "
+                        "hover:border-[#B97249] "
+                        "focus:border-[#B97249] "
+                        "focus:ring-2 focus:ring-[#C98259]"
+                    )
+                }
+            ),
+
+            "image": forms.ClearableFileInput(
+                attrs={
+                    "class": (
+                        "w-full rounded-md border "
+                        "border-[#C98259] bg-white p-2 "
+                        "text-md text-gray-700 "
+                        "file:mr-3 file:rounded-md "
+                        "file:border-0 file:bg-gray-300 "
+                        "file:px-3 file:py-1.5 "
+                        "file:text-sm file:font-medium "
+                        "hover:border-[#B97249] "
+                        "focus:border-[#B97249] "
+                        "focus:outline-none"
+                    )
+                }
+            ),
+        }
 
 
 PetImageFormSet = inlineformset_factory(
