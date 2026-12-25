@@ -1,9 +1,11 @@
 import uuid
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator
 from django.db import models
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 
@@ -203,10 +205,76 @@ class Event(models.Model):
         return self.title
 
 
-class advertisement(models.Model):
+class Advertisement(models.Model):
     advertiser = models.ForeignKey(sponsor, on_delete=models.CASCADE)
     url = models.URLField(max_length=500, help_text="URL of the advertiser website")
     image = models.ImageField(upload_to='advertisements/')
 
     def __str__(self):
         return f'{self.advertiser} - {self.url}'
+
+
+class AdoptionStatus(models.TextChoices):
+    PENDING = 'pending', 'Pendiente'
+    APPROVED = 'approved', 'Aprobada'
+    REJECTED = 'rejected', 'Rechazada'
+    CANCELLED = 'cancelled', 'Cancelada'
+    COMPLETED = 'completed', 'Completada'
+
+
+class Adoption(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='adoptions')
+    pet = models.ForeignKey('Pet', on_delete=models.CASCADE, related_name='adoptions')
+    adoption_date = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=10, choices=AdoptionStatus.choices, default=AdoptionStatus.PENDING)
+    address = models.CharField(max_length=100)
+    phone_number = models.CharField(max_length=30)
+
+    def clean(self):
+        super().clean()
+
+        if not self.user_id:
+            return
+
+        # Máximo 3 solicitudes en proceso por usuario
+        if self.status in [
+            AdoptionStatus.PENDING,
+            AdoptionStatus.APPROVED
+        ]:
+
+            active_adoptions = Adoption.objects.filter(
+                user_id=self.user_id,
+                status__in=[
+                    AdoptionStatus.PENDING,
+                    AdoptionStatus.APPROVED
+                ]
+            ).exclude(pk=self.pk)
+
+            if active_adoptions.count() >= 3:
+                raise ValidationError({
+                    'user': (
+                        'El usuario ya tiene 3 solicitudes '
+                        'de adopción en proceso.'
+                    )
+                })
+
+    class Meta:
+        ordering = ('user', 'pet')
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'pet'],
+                condition=Q(
+                    status__in=['pending', 'approved']
+                ),
+                name='unique_active_adoption_request'
+            ),
+            models.UniqueConstraint(
+                fields=['pet'],
+                condition=Q(status='completed'),
+                name='unique_completed_pet_adoption'
+            )
+        ]
+
+    def __str__(self):
+        return (f'{self.user} - {self.pet} ' f'({self.get_status_display()})')

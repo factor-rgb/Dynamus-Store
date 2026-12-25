@@ -1,8 +1,10 @@
 import random
-from .models import advertisement
+
+from .models import Advertisement
+
 
 def advertisement_context(request):
-    ads = list(advertisement.objects.all())
+    ads = list(Advertisement.objects.all())
     ad = random.choice(ads) if ads else None
 
     return {

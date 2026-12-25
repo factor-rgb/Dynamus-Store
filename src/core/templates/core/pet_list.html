@@ -16,11 +16,312 @@
             <a href="{% url 'core:create' %}"
                 class="bg-[#D98C5F] hover:bg-[#B97249]
                         text-white font-medium block px-4 py-2.5 rounded-lg
-                        transition duration-200 justify-center">
+                        transition duration-200 justify-center mb-4">
                 Registrar nueva mascota
             </a>
         {% endif %}
     </div>
+
+    <!-- Filter form -->
+    <form
+        action="{% url 'core:list' %}"
+        method="get"
+        class="w-full max-w-4xl mx-auto flex flex-col gap-6 p-6 bg-amber-100 border-2 border-amber-500 rounded-lg"
+    >
+        <!-- Name search -->
+        <input
+            type="hidden"
+            name="q"
+            value="{{ request.GET.q }}"
+        >
+
+        <!-- Breedy Gender -->
+        <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Breed -->
+            <div class="flex flex-col gap-2">
+                <label for="breed" class="text-lg font-semibold">
+                    Razas
+                </label>
+
+                <select
+                    id="breed"
+                    name="breed"
+                    class="w-full text-center rounded-md p-2 border-2 border-amber-400"
+                >
+                    <option value="">Todas las razas</option>
+
+                    {% for breed in breeds %}
+                        <option
+                            value="{{ breed }}"
+                            {% if selected_breed == breed %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ breed }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Genders -->
+            <div class="flex flex-col gap-2">
+                <label for="gender" class="text-lg font-semibold">
+                    Géneros
+                </label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    class="w-full text-center rounded-md p-2 border-2 border-amber-400"
+                >
+                    <option value="">Todos los géneros</option>
+
+                    {% for gender in genders %}
+                        <option
+                            value="{{ gender.id }}"
+                            {% if selected_gender == gender.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ gender.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </fieldset>
+
+        <!-- Fur colors -->
+        <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- First color -->
+            <div class="flex flex-col gap-2">
+                <label for="primary_color" class="text-lg font-semibold">
+                    Color principal
+                </label>
+
+                <select
+                    id="primary_color"
+                    name="primary_color"
+                    class="w-full text-center rounded-md p-2 border-2 border-amber-400"
+                >
+                    <option value="">Todos los colores</option>
+
+                    {% for color in colors %}
+                        <option
+                            value="{{ color.id }}"
+                            {% if selected_primary_color == color.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ color.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Second color -->
+            <div class="flex flex-col gap-2">
+                <label for="secondary_color" class="text-lg font-semibold">
+                    Color secundario
+                </label>
+
+                <select
+                    id="secondary_color"
+                    name="secondary_color"
+                    class="w-full text-center rounded-md p-2 border-2 border-amber-400"
+                >
+                    <option value="">Todos los colores</option>
+
+                    {% for color in colors %}
+                        <option
+                            value="{{ color.id }}"
+                            {% if selected_secondary_color == color.id|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ color.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </fieldset>
+
+        <!-- Ages -->
+        <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Min age -->
+            <div class="flex flex-col gap-2">
+                <label for="min_age" class="text-lg font-semibold">
+                    Edad mínima
+                </label>
+
+                <input
+                    id="min_age"
+                    type="number"
+                    name="min_age"
+                    placeholder="Ej: 1"
+                    value="{{ min_age }}"
+                    min="0"
+                    max="99"
+                    step="1"
+                    class="w-full rounded-md p-2 border-2 border-amber-400"
+                >
+            </div>
+
+            <!-- Max age -->
+            <div class="flex flex-col gap-2">
+                <label for="max_age" class="text-lg font-semibold">
+                    Edad máxima
+                </label>
+
+                <input
+                    id="max_age"
+                    type="number"
+                    name="max_age"
+                    placeholder="Ej: 10"
+                    value="{{ max_age }}"
+                    min="0"
+                    max="99"
+                    step="1"
+                    class="w-full rounded-md p-2 border-2 border-amber-400"
+                >
+            </div>
+
+        </fieldset>
+
+        <!-- Sizes -->
+        <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Min size -->
+            <div class="flex flex-col gap-2">
+                <label for="min_size" class="text-lg font-semibold">
+                    Tamaño mínimo
+                </label>
+
+                <input
+                    id="min_size"
+                    type="number"
+                    name="min_size"
+                    placeholder="Ej: 10.50"
+                    value="{{ min_size }}"
+                    min="0"
+                    step="0.01"
+                    class="w-full rounded-md p-2 border-2 border-amber-400"
+                >
+            </div>
+
+            <!-- Max size -->
+            <div class="flex flex-col gap-2">
+                <label for="max_size" class="text-lg font-semibold">
+                    Tamaño máximo
+                </label>
+
+                <input
+                    id="max_size"
+                    type="number"
+                    name="max_size"
+                    placeholder="Ej: 50.00"
+                    value="{{ max_size }}"
+                    min="0"
+                    step="0.01"
+                    class="w-full rounded-md p-2 border-2 border-amber-400"
+                >
+            </div>
+
+        </fieldset>
+
+        <!-- Ordering -->
+        <fieldset class="grid grid-cols-1 gap-6">
+
+            <div class="flex flex-col gap-2">
+                <label for="ordering" class="text-lg font-semibold">
+                    Ordenar mascotas por
+                </label>
+
+                <select
+                    id="ordering"
+                    name="ordering"
+                    class="w-full text-center rounded-md p-2 border-2 border-amber-400"
+                >
+                    <option value="">
+                        Orden predeterminado
+                    </option>
+
+                    <option
+                        value="newest"
+                        {% if selected_ordering == "newest" %}selected{% endif %}
+                    >
+                        Más recientes
+                    </option>
+
+                    <option
+                        value="oldest"
+                        {% if selected_ordering == "oldest" %}selected{% endif %}
+                    >
+                        Más antiguos
+                    </option>
+
+                    <option
+                        value="age_asc"
+                        {% if selected_ordering == "age_asc" %}selected{% endif %}
+                    >
+                        Menor edad
+                    </option>
+
+                    <option
+                        value="age_desc"
+                        {% if selected_ordering == "age_desc" %}selected{% endif %}
+                    >
+                        Mayor edad
+                    </option>
+
+                    <option
+                        value="name"
+                        {% if selected_ordering == "name" %}selected{% endif %}
+                    >
+                        Nombre A-Z
+                    </option>
+                </select>
+            </div>
+
+        </fieldset>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+
+            <button
+                type="submit"
+                class="
+                    px-5 py-2
+                    bg-[#D98C5F] hover:bg-[#B97249]
+                    text-white font-semibold
+                    rounded-lg
+                    transition-colors duration-200
+                "
+            >
+                Aplicar filtros
+            </button>
+
+            <a
+                href="{% url 'core:list' %}"
+                class="
+                    px-5 py-2
+                    bg-gray-500 hover:bg-gray-600
+                    text-white font-semibold
+                    text-center
+                    rounded-lg
+                    transition-colors duration-200
+                "
+            >
+                Limpiar filtros
+            </a>
+
+        </div>
+
+    </form>
 
     <!-- if there are results, shows a navbar -->
     {% if is_paginated and pets %}

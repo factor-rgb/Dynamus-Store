@@ -1,11 +1,24 @@
+from datetime import timedelta
+
 from django.contrib import admin
 from django.utils import timezone
-from datetime import timedelta
+
 from .models import (
-    Color, Fur_shape, Pattern, Gender,
-    Employee, Eyes_color, Fur, Breed, Pet,
-    Pet_image_type, sponsor, Pet_image,
-    Event, advertisement
+    Adoption,
+    Advertisement,
+    Breed,
+    Color,
+    Employee,
+    Event,
+    Eyes_color,
+    Fur,
+    Fur_shape,
+    Gender,
+    Pattern,
+    Pet,
+    Pet_image,
+    Pet_image_type,
+    sponsor,
 )
 
 
@@ -77,7 +90,7 @@ class PetImageInline(admin.TabularInline):
 
 
 class AdvertisementInline(admin.TabularInline):
-    model = advertisement
+    model = Advertisement
     extra = 0
     fields = ("url", "image")
     show_change_link = True
@@ -228,10 +241,49 @@ class EventAdmin(admin.ModelAdmin):
     save_on_top = True
 
 
-@admin.register(advertisement)
+@admin.register(Advertisement)
 class AdvertisementAdmin(admin.ModelAdmin):
     list_display = ("advertiser", "url")
     list_filter = ("advertiser", "url")
     search_fields = ("advertiser__name", "url")
     autocomplete_fields = ("advertiser",)
     ordering = ("advertiser",)
+
+
+@admin.register(Adoption)
+class AdoptionAdmin(admin.ModelAdmin):
+    # Columnas que aparecerán en la lista de adopciones
+    list_display = (
+        'id',
+        'user',
+        'pet',
+        'adoption_date',
+        'status',
+        'phone_number',
+    )
+
+    list_filter = (
+        'status',
+        'adoption_date',
+    )
+
+    search_fields = (
+        'user__username',
+        'user__email',
+        'pet__name',
+        'phone_number',
+    )
+
+    ordering = (
+        '-adoption_date',
+    )
+
+    readonly_fields = (
+        'adoption_date',
+    )
+
+    list_editable = (
+        'status',
+    )
+
+    list_per_page = 20

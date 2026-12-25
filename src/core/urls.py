@@ -1,15 +1,16 @@
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import path
 from django.contrib.auth.views import LogoutView
+from django.urls import path
+
 from core import views
 
 from .views import (
-    PetListView,
-    PetDetailView,
     PetCreateView,
-    PetUpdateView,
     PetDeleteView,
+    PetDetailView,
+    PetListView,
+    PetUpdateView,
 )
 
 app_name = 'core'
